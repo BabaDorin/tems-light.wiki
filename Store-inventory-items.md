@@ -23,4 +23,9 @@ The parent-child item type relationship is defined by administrators and privile
 Each inventory item must have an unique identifier, also referred to as Inventory Number, which must be provided by the user at the moment of registering it into the system. The user is free to decide how the inventory number will look like (e.g.: LP0001 - identifies a laptop, PC022 - identifies a stationary computer, PR021 - identifies a printer).
 
 The system will provide a way to generate inventory numbers as labels that can be downloaded as images. The label will also contain a QR Code with the url to the item's details page. 
- 
+
+---
+
+### Item history
+
+The system must provide capabilities for checking on the item's history. The history of an item contains to whom it was allocated, if it was included in any tickets and other valuable information that could be used for investigation or any other kind of analysis of the item's life cycle.
