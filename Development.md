@@ -4,10 +4,10 @@ This page derives from the "Functional Requirements" page of TEMS' wiki and desc
 
 Each phase will end up with a new release.
 
-# Phase 1 - Item and ticket management
-First phase of development is focused in defining the system's architecture and database schema, starting from functional requirements concerning item and ticket management.
+# Phase 1 - Asset management
+First phase of development is focused in defining the system's architecture and database schema, starting from functional requirements concerning asset management.
 
-It will start with adding support for CRUD operations over inventory items. After that, the next step would be adding support for creating tickets.
+It will start with adding support for CRUD operations over assets. After that, the next step would be adding support for creating tickets (Part of phase 2).
 
 The first phase also the following cross cutting concerns:
 - Authentication and Authorization
