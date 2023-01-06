@@ -13,3 +13,6 @@ The first phase also the following cross cutting concerns:
 - Authentication and Authorization
 - Logging
 They will be addressed in parallel with the implementation of functional requirements.
+
+# Phase 2 - Ticket management
+TBD
