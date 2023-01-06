@@ -1,4 +1,4 @@
-# Store inventory items
+# Store inventory items (Assets)
 
 TEMS must offer capabilities for storing information about inventory items. The system will not enforce a pre-defined list of attributes for each item, nor a default parent-relationship schema. These will be configured by system administrators according to the organization's needs.
 
