@@ -1,3 +1,29 @@
+# TEMS Functional Requirements
+
+## Asset storage
+
+TEMS must offer capabilities for storing and manipulating information about the asset inventory of an organization. The system is expected to be flexible enough so that it could handle different types of asset categories, not only IT. As part of ensuring this level of flexibility, the organization, after being onboarded into the system, will be able to define which assets are going to be stored into the system.
+
+In order to keep the flexibility aspect in mind, the following examples will also include an airplane, beside some common IT assets.
+
+As for now, these are the collections related to asset storage:
+- Types (Ex. Laptop, Printer, Airplane). A type is defined by an unique name per organization, and a set of related attributes. Example: The Laptop type will contains the following properties: Model, CPU, RAM.
+- Definitions (Ex: Lenovo Thinkpad, Canon MF743Cdw, Boeing 737). These hold some values for the attributes mentioned above, according to the type.
+- Assets (Ex: #LP9932, #PR2001, #ARPL001) Concrete asset record, which has a type, a definition and other asset-related details such as cost, date of purchase or inventory ID. Every inventory asset will have its own record.
+
+## Database and how to store asset info
+
+Types, Definitions and Assets will be separate collections of a NoSQL MongoDB database. There will be no direct relationships between assets, definitions and types as in a relational database.
+
+When an asset is created, the information about its type will be taken from the Types collection and inserted into the asset object. The same goes with definition. The asset object will be saved along with type and definition information copied from types and definitions collections at the moment of creation. The asset object will not contain only the type id or definition id. These are the advantages of having redundant information as for types and definitions for every asset record:
+- Faster searching and data querying (joins are not supported by MongoDB. Also, the number roundtrips to the database is reduces as everything which relates to the asset is contained by the asset object itself),
+- Change the definition of an asset independently (if the definition of a specific item changes (e.g.: Ram for #LP29093 was changed from 16 to 32) it would be possible to bound this change only to the #LP29093 item, without affecting other laptops sharing the same definition).
+
+Drawbacks
+- Duplication
+- Explicit handling of relationships (E.g.: If a type is deleted - remove all assets of that type).
+
+# THE INFORMATION BELOW IS OUTDATED
 # Store inventory items (Assets)
 
 TEMS must offer capabilities for storing information about inventory items. The system will not enforce a pre-defined list of attributes for each item, nor a default parent-relationship schema. These will be configured by system administrators according to the organization's needs.
