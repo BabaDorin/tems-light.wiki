@@ -4,7 +4,7 @@
 
 TEMS must offer capabilities for storing and manipulating information about the asset inventory of an organization. The system is expected to be flexible enough so that it could handle different types of asset categories, not only IT. As part of ensuring this level of flexibility, the organization, after being onboarded into the system, will be able to define which assets are going to be stored into the system.
 
-In order to keep the flexibility aspect in mind, the following examples will also include an airplane, beside some common IT assets.
+Some of the examples below will include an airplane beside some common IT assets just to keep in mind the flexibility aspect of the system.
 
 As for now, these are the collections related to asset storage:
 - Types (Ex. Laptop, Printer, Airplane). A type is defined by an unique name per organization, and a set of related attributes. Example: The Laptop type will contains the following properties: Model, CPU, RAM.
