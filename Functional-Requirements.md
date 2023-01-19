@@ -23,6 +23,72 @@ Drawbacks
 - Duplication
 - Explicit handling of relationships (E.g.: If a type is deleted - remove all assets of that type).
 
+## Implementation
+
+Asset entity structure:
+
+````
+asset
+{
+    id: string
+    temsId: string
+    uploadedBy: string
+    uploadedAt: date
+    purchasedAt: date
+    description: string
+    type: string
+    price : object
+    {
+        amount: number
+        currency: string
+    }
+    definition : object
+    {
+        name: string
+        attributes: array
+        [
+            {
+                attribute: string
+                value: string
+            }
+        ]
+    }
+}
+````
+
+Type structure
+````
+type
+{
+    id: guid
+    name: string
+    attributes: array
+    [
+        {
+            name: string
+            dataType: string
+            constraints: object (to be defined later)
+        }
+    ]
+}
+````
+
+Definition Structure
+````
+definition
+{
+    id: guid
+    name: string
+    attributes: array
+    [
+        {
+            attribute: string
+            value: string
+        }
+    ]
+}
+````
+
 # THE INFORMATION BELOW IS OUTDATED
 # Store inventory items (Assets)
 
