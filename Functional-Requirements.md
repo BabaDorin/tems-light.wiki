@@ -31,6 +31,7 @@ Asset entity structure:
 asset
 {
     id: string
+    clientId: string
     temsId: string
     uploadedBy: string
     uploadedAt: date
@@ -61,12 +62,14 @@ Type structure
 type
 {
     id: guid
+    clientId: string
     name: string
     attributes: array
     [
         {
             name: string
             dataType: string
+            isRequired: bool
             constraints: object (to be defined later)
         }
     ]
@@ -78,6 +81,8 @@ Definition Structure
 definition
 {
     id: guid
+    type: string
+    clientId: string
     name: string
     attributes: array
     [
@@ -88,6 +93,42 @@ definition
     ]
 }
 ````
+
+### Implementation flows
+
+Only flows that are complex are described as part of implementation flows section
+
+#### Add / Update / Delete Type
+Type name must be unique within organization (Unique by name + clientId). An organization can not have two or type records for a single asset type (e.g.: two laptop types).
+
+Upon adding a type, the user must be prompt to provide a set of attributes specific for that type. The set of attributes are stored as array of objects, where each object describes a property. The property metadata includes the name, data type and a constraints object that will be provided as part of other future development phases.
+
+The system must allow adding a type with no attributes (it is a valid scenario).
+
+A type can not be deleted if there are assets of that type registered into the system.
+
+#### Add / Update / Delete definition
+
+Same applies to definitions. Upon creation, the user is prompted to provide values for attributes that correspond to the asset type. Values must be validated against attribute metadata that is described by the type itself
+- If the attribute is required, the definition must provide a value for it
+- The attribute value must correspond with the data type
+- It must comply with attribute constraints (TBD).
+
+#### Add / Update / Delete asset
+
+Upon asset creation, the user will provide all necessary information that related directly to the type: temsId (identification number, also referred to as  inventory number), price, dates etc. except type and definition. For type and definition, the user will pick an existing type and an existing definition that corresponds to that type (E.g.: Laptop (type) - Lenovo Thinkpad (definition)). The backend will expect type id and a definition id for the asset. The steps are described below:
+- get asset info, along with type id and definition id
+- get type info from the database. Set type to the asset object
+- get definition info from the database. Set definition to the asset object
+- persist asset object
+
+On update, the user will be able to change definition info. He will be able to add or remove definition attributes for a specific asset, or to change values of existing ones. The backend will receive full asset information. On update the system does not need any type id or definition id. All information is provided as part of the asset itself. However, the definition must be validated to comply with type attribute metadata.
+
+The following asset attributes must be treated as immutable (they can not be updated as part of the update asset flow)
+- temsId
+- type
+
+Note: id and clientId are immutable by default.
 
 # THE INFORMATION BELOW IS OUTDATED
 # Store inventory items (Assets)
